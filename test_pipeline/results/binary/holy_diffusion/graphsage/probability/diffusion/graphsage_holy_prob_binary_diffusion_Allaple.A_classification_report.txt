@@ -1,0 +1,10 @@
+Family: Allaple.A
+
+              precision    recall  f1-score   support
+
+        Real       0.97      0.96      0.96       140
+   Synthetic       0.96      0.97      0.97       143
+
+    accuracy                           0.96       283
+   macro avg       0.96      0.96      0.96       283
+weighted avg       0.96      0.96      0.96       283

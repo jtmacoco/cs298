@@ -1,0 +1,10 @@
+Family: Obfuscator
+
+              precision    recall  f1-score   support
+
+        Real       0.83      0.94      0.88       142
+   Synthetic       0.93      0.80      0.86       142
+
+    accuracy                           0.87       284
+   macro avg       0.88      0.87      0.87       284
+weighted avg       0.88      0.87      0.87       284

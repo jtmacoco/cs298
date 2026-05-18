@@ -1,0 +1,281 @@
+\documentclass[12pt]{article}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Random Forest Classification Results\\
+\large Synthetic Data Generator: \textbf{WGAN-GP}\\
+\normalsize Train-on-Synthetic, Test-on-Real (TSTR) Protocol}
+\author{RF Classification Pipeline}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+\section{Overview}
+% ============================================================
+
+This document presents classification results under the
+\textbf{Train-on-Synthetic, Test-on-Real (TSTR)} protocol using
+WGAN-GP as the synthetic data generator.  The Random Forest classifier
+is trained \textit{exclusively on WGAN-GP-generated synthetic malware
+graphs} and evaluated on the held-out \textit{real} test set
+($N = 1{,}960$; 13 malware families, $\approx$150 samples each,
+classes 0--12).
+
+Eight embedding strategies were evaluated.  Results should be read
+alongside the Diffusion TSTR report to assess which generator
+produces more \textit{useful} synthetic training data.
+
+% ============================================================
+\section{Aggregate Results Table}
+% ============================================================
+
+\begin{table}[h!]
+\centering
+\caption{TSTR Performance Summary -- WGAN-GP (sorted by F1)}
+\label{tab:tstr_wgan}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Embedding} & \textbf{Accuracy} & \textbf{F1} & \textbf{Precision} & \textbf{Recall} \\
+\midrule
+gcn\_freq         & 0.8413 & 0.8420 & 0.8509 & 0.8413 \\
+gcn\_buckle       & 0.8327 & 0.8351 & 0.8431 & 0.8327 \\
+graphsage\_freq   & 0.8250 & 0.8304 & 0.8444 & 0.8250 \\
+graphsage\_buckle & 0.8260 & 0.8300 & 0.8398 & 0.8260 \\
+graphsage\_prob   & 0.8240 & 0.8251 & 0.8330 & 0.8240 \\
+gcn\_prob         & 0.7281 & 0.7357 & 0.7533 & 0.7281 \\
+fasttext\_global  & 0.5577 & 0.5662 & 0.5985 & 0.5577 \\
+\textbf{graph2vec\_freq} & \textbf{0.4362} & \textbf{0.4431} & \textbf{0.5177} & \textbf{0.4362} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Performance Tiers}
+% ============================================================
+
+\subsection{Top Performers ($\text{F1} \geq 0.82$)}
+
+\begin{itemize}
+  \item \textbf{gcn\_freq} -- \textit{Best overall} (F1 = 0.8420,
+        Acc = 0.8413).  GCN frequency aggregation leads under WGAN-GP
+        TSTR, consistent with the TRTS WGAN-GP ranking.  Classes~8, 9,
+        11 all achieve F1 $\geq$ 0.97.  Class~0 (F1 = 0.66) and
+        Class~12 (F1 = 0.66) are the primary weaknesses.  Class~7
+        stands out positively at F1 = 0.93, a strong result for a
+        class that underperforms elsewhere.
+
+  \item \textbf{gcn\_buckle} (F1 = 0.8351, Acc = 0.8327) -- A close
+        second to gcn\_freq ($\Delta$F1 = 0.007).  Class~0 performs
+        comparably (F1 = 0.71), though driven by higher recall (0.73)
+        vs.\ lower precision (0.68).  Class~12 (F1 = 0.65) echoes
+        the pattern.
+
+  \item \textbf{graphsage\_freq} (F1 = 0.8304, Acc = 0.8250) -- Very
+        close to gcn\_buckle.  Class~12 (F1 = 0.66) remains difficult;
+        Class~5 shows a precision--recall inversion (precision = 0.91,
+        recall = 0.71), indicating the synthetic Class~5 is sharply
+        defined but does not cover the full real distribution.
+
+  \item \textbf{graphsage\_buckle} (F1 = 0.8300, Acc = 0.8260) -- Ties
+        graphsage\_freq within rounding.  Class~1 has the largest
+        recall lift (0.72 $\to$ 0.82) compared to graphsage\_freq,
+        suggesting buckle aggregation better preserves Class~1
+        inter-sample variance in synthetic data.
+
+  \item \textbf{graphsage\_prob} (F1 = 0.8251, Acc = 0.8240) -- Weakest
+        of the five top embeddings.  Class~2 (F1 = 0.69, recall = 0.84)
+        shows the over-fire pattern; Class~0 (F1 = 0.68) is limited by
+        low precision (0.74) relative to recall (0.64).
+\end{itemize}
+
+\subsection{Mid-Tier Performer ($0.70 \leq \text{F1} < 0.82$)}
+
+\begin{itemize}
+  \item \textbf{gcn\_prob} (F1 = 0.7357, Acc = 0.7281) -- Lags the top
+        tier by $\approx$0.10 F1.  Class~0 is critically low
+        (F1 = 0.46, precision = 0.39), indicating severe precision
+        failure: the WGAN-GP synthetic Class~0 distribution teaches
+        the classifier to over-fire broadly.  Class~12 (F1 = 0.54)
+        continues to underperform.  Class~7 (F1 = 0.66) shows the
+        usual recall inflation over precision (0.57 vs.\ 0.79).
+\end{itemize}
+
+\subsection{Lower Performer ($0.50 \leq \text{F1} < 0.70$)}
+
+\begin{itemize}
+  \item \textbf{fasttext\_global} (F1 = 0.5662, Acc = 0.5577) -- NLP
+        embeddings continue to struggle under WGAN-GP TSTR.  Comparing
+        to Diffusion TSTR (F1 = 0.6899), this is a $\Delta$F1 = 0.124
+        drop for the same protocol change, suggesting WGAN-GP is
+        substantially worse at preserving text-feature distributions
+        that transfer to real data.  Classes~0 (0.30), 10 (0.30),
+        and 12 (0.23) are severe.  Only Classes~6 (0.93) and~11 (0.93)
+        exceed 0.90.
+\end{itemize}
+
+\subsection{Weak Performer ($\text{F1} < 0.50$)}
+
+\begin{itemize}
+  \item \textbf{graph2vec\_freq} (F1 = 0.4431, Acc = 0.4362) --
+        The worst TSTR result in the entire study (both generators
+        combined).  Class~3, which achieves F1 $\geq$ 0.93 under
+        every other top embedding, collapses to F1 = 0.27 here,
+        an extreme class-level outlier.  Class~9 similarly drops
+        from near-perfect elsewhere to F1 = 0.38 (recall = 0.25).
+        The precision--recall gap is large: macro precision = 0.518
+        vs.\ recall = 0.436.  WGAN-GP generates graph2vec features
+        that are not class-discriminative in real space.
+\end{itemize}
+
+% ============================================================
+\section{TSTR vs.\ TRTS Gap Analysis}
+% ============================================================
+
+\begin{table}[h!]
+\centering
+\caption{F1 Gap: TRTS vs.\ TSTR -- WGAN-GP
+($\Delta = \text{TRTS} - \text{TSTR}$)}
+\label{tab:wgan_gap}
+\begin{tabular}{lccr}
+\toprule
+\textbf{Embedding} & \textbf{TRTS F1} & \textbf{TSTR F1} & $\boldsymbol{\Delta}$ \\
+\midrule
+gcn\_freq         & 0.9577 & 0.8420 & 0.1157 \\
+gcn\_buckle       & 0.9532 & 0.8351 & 0.1181 \\
+graphsage\_freq   & 0.9601 & 0.8304 & 0.1297 \\
+graphsage\_buckle & 0.9645 & 0.8300 & 0.1345 \\
+graphsage\_prob   & 0.9498 & 0.8251 & 0.1247 \\
+gcn\_prob         & 0.8691 & 0.7357 & 0.1334 \\
+fasttext\_global  & 0.5088 & 0.5662 & \textbf{$-$0.0574} \\
+graph2vec\_freq   & 0.8198 & 0.4431 & \textbf{0.3767} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Key observations:}
+
+\begin{enumerate}
+  \item \textbf{graph2vec has the largest gap by far} ($\Delta = 0.377$):
+        even worse than the Diffusion counterpart ($\Delta = 0.331$).
+        WGAN-GP graph-level embeddings are almost useless for TSTR.
+
+  \item \textbf{fasttext shows a negative gap} ($\Delta = -0.057$):
+        FastText actually performs \textit{better} under TSTR than TRTS
+        for WGAN-GP.  This is the only such case across all 16
+        experiment cells.  Interpretation: the WGAN-GP synthetic text
+        features are sufficiently different from real features that a
+        real-data-trained classifier (TRTS) rejects them, but a
+        synthetic-trained classifier (TSTR) still manages to pick up
+        some genuine signal in real data.  The absolute score (0.566)
+        remains poor.
+
+  \item \textbf{GCN variants have tighter gaps than GraphSAGE}
+        ($\approx$0.12 vs.\ $\approx$0.13), echoing the Diffusion
+        pattern and reinforcing the conclusion that GCN aggregation
+        transfers more evenly across directions.
+
+  \item \textbf{Gaps are uniformly larger under WGAN-GP than Diffusion}
+        for graph embeddings ($\approx$+0.02 wider), quantifying the
+        additional distribution mismatch introduced by the GAN.
+\end{enumerate}
+
+% ============================================================
+\section{Diffusion TSTR vs.\ WGAN-GP TSTR Comparison}
+% ============================================================
+
+\begin{table}[h!]
+\centering
+\caption{TSTR F1: Diffusion vs.\ WGAN-GP
+($\Delta = \text{Diffusion} - \text{WGAN-GP}$)}
+\label{tab:tstr_compare}
+\begin{tabular}{lccr}
+\toprule
+\textbf{Embedding} & \textbf{Diffusion TSTR} & \textbf{WGAN-GP TSTR} & $\boldsymbol{\Delta}$ \\
+\midrule
+gcn\_buckle       & 0.8637 & 0.8351 & +0.029 \\
+gcn\_freq         & 0.8603 & 0.8420 & +0.018 \\
+graphsage\_freq   & 0.8507 & 0.8304 & +0.020 \\
+graphsage\_prob   & 0.8473 & 0.8251 & +0.022 \\
+graphsage\_buckle & 0.8450 & 0.8300 & +0.015 \\
+gcn\_prob         & 0.7619 & 0.7357 & +0.026 \\
+fasttext\_global  & 0.6899 & 0.5662 & +0.124 \\
+graph2vec\_freq   & 0.5903 & 0.4431 & +0.147 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Diffusion outperforms WGAN-GP on all 8 TSTR embeddings.
+For structural graph embeddings (GCN, GraphSAGE), the margin is modest
+(0.015--0.029 F1), indicating \textbf{either generator is viable for
+structural-embedding-based pipelines} with Diffusion preferred.
+For NLP and graph-level embeddings the gap widens substantially
+(0.12--0.15), confirming WGAN-GP's weakness in preserving text and
+whole-graph feature distributions.
+
+% ============================================================
+\section{Per-Class Analysis}
+% ============================================================
+
+\subsection{Consistently Easy Classes}
+
+\begin{itemize}
+  \item \textbf{Class 11} -- F1 $\geq$ 0.88 across all 8 embeddings;
+        F1 = 0.97--0.98 for all structural embeddings.
+  \item \textbf{Class 8} -- F1 = 0.91--0.99 for GCN/GraphSAGE variants.
+  \item \textbf{Class 9} -- F1 = 0.92--0.98 for top-5; drops sharply
+        for graph2vec (0.38) and fasttext (0.78).
+  \item \textbf{Class 6} -- F1 = 0.93--0.97 across structural embeddings;
+        even fasttext achieves 0.93.
+  \item \textbf{Class 3} -- F1 = 0.87--0.94 for top-5; collapses to
+        0.27 for graph2vec (class-level outlier).
+\end{itemize}
+
+\subsection{Consistently Difficult Classes}
+
+\begin{itemize}
+  \item \textbf{Class 0} -- Hardest class overall: F1 = 0.20 (graph2vec)
+        to 0.71 (gcn\_buckle).  Precision is systematically lower than
+        recall in nearly all embeddings, indicating the WGAN-GP
+        synthetic Class~0 is too broadly distributed.
+  \item \textbf{Class 12} -- F1 = 0.23 (graph2vec) to 0.67 (graphsage\_freq);
+        precision--recall imbalance varies by embedding direction.
+  \item \textbf{Class 10} -- F1 = 0.30 (fasttext) to 0.76 (graphsage\_freq);
+        moderately difficult across the board with WGAN-GP, worse
+        than under Diffusion TSTR.
+\end{itemize}
+
+% ============================================================
+\section{Summary \& Takeaways}
+% ============================================================
+
+\begin{enumerate}
+  \item \textbf{gcn\_freq is the best WGAN-GP TSTR embedding}
+        (F1 = 0.8420), narrowly ahead of gcn\_buckle (0.8351).
+  \item \textbf{Diffusion consistently outperforms WGAN-GP under TSTR}
+        across all embeddings; the gap is small for GCN/GraphSAGE
+        ($\sim$0.02) but large for text and graph-level embeddings
+        ($\sim$0.12--0.15).
+  \item \textbf{graph2vec is unsuitable for WGAN-GP TSTR}: F1 = 0.44
+        and a 0.38-point TRTS--TSTR gap rule it out for synthetic
+        training pipelines.
+  \item \textbf{FastText's TSTR improvement over TRTS} (unique
+        phenomenon under WGAN-GP) is a notable finding worth reporting
+        as it reveals an asymmetric fidelity property of the GAN.
+  \item \textbf{Classes 0, 12, and 10 are universal pain points}
+        under WGAN-GP TSTR; Class~3 is an extreme outlier for
+        graph2vec only.
+  \item \textbf{If WGAN-GP must be used for TSTR}, pair it with
+        gcn\_freq or gcn\_buckle and expect $\approx$0.84 F1 on
+        real malware test data.
+\end{enumerate}
+
+\end{document}

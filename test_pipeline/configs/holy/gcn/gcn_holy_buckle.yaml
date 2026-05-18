@@ -1,0 +1,24 @@
+metadata:
+  type: "buckle"
+  embedding_method: "gcn"
+  family_to_idx: {"Obfuscator": 0, "Injector": 1, "Winwebsec": 2, "OnLineGames": 3, "FakeRean": 4, "Vundo": 5, "Delf": 6, "Renos": 7, "Beebone": 8, "Vobfus": 9, "VBInject": 10, "Allaple.A": 11, "Zbot": 12}
+  similar_families:
+    - ["FakeRean", "Zbot"]
+    - ["FakeRean", "Obfuscator"]
+    - ["Obfuscator", "Vundo"]
+  dissimilar_families:
+    - ["Renos", "Vobfus"]
+    - ["Allaple.A", "Renos"]
+    - ["Renos", "Winwebsec"]
+
+paths:
+  embedding_root: "~/school/data_pipeline/graph/embeddings/gcn/buckle/scaled/"
+  conditional_diffusion_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_diffusion/holy/gcn/buckle/"
+  conditional_wgan_gp_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_wgan_gp/holy/gcn/buckle/"
+  imbalance_dir: "results/imbalance_dir/holy/gcn_buckle"
+  injection_dir: "results/injection_dir/holy/gcn_buckle"
+  injection_dissimilar_dir: "results/injection_dissimilar_dir/holy/gcn_buckle"
+  output_dir: "results/holy/gcn_buckle/"
+
+data_specs:
+  file_extension: ".npz"

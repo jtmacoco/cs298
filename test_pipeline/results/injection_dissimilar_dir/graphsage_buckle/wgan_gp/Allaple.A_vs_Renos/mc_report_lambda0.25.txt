@@ -1,0 +1,21 @@
+Lambda=0.25  |  Target=Allaple.A  Source=Renos
+
+              precision    recall  f1-score   support
+
+  Obfuscator       0.00      0.00      0.00         0
+    Injector       0.00      0.00      0.00         0
+   Winwebsec       0.00      0.00      0.00         0
+ OnLineGames       0.00      0.00      0.00         0
+    FakeRean       0.00      0.00      0.00         0
+       Vundo       0.00      0.00      0.00         0
+        Delf       0.00      0.00      0.00         0
+       Renos       0.00      0.00      0.00         0
+     Beebone       0.00      0.00      0.00         0
+      Vobfus       0.00      0.00      0.00         0
+    VBInject       0.00      0.00      0.00         0
+   Allaple.A       1.00      1.00      1.00      1000
+        Zbot       0.00      0.00      0.00         0
+
+    accuracy                           1.00      1000
+   macro avg       0.08      0.08      0.08      1000
+weighted avg       1.00      1.00      1.00      1000

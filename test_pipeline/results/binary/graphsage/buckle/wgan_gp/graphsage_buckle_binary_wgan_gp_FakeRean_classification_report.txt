@@ -1,0 +1,10 @@
+Family: FakeRean
+
+              precision    recall  f1-score   support
+
+        Real       1.00      0.97      0.99       140
+   Synthetic       0.97      1.00      0.99       140
+
+    accuracy                           0.99       280
+   macro avg       0.99      0.99      0.99       280
+weighted avg       0.99      0.99      0.99       280

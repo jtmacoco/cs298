@@ -1,0 +1,10 @@
+Family: Vobfus
+
+              precision    recall  f1-score   support
+
+        Real       0.98      0.95      0.96       138
+   Synthetic       0.95      0.98      0.96       140
+
+    accuracy                           0.96       278
+   macro avg       0.96      0.96      0.96       278
+weighted avg       0.96      0.96      0.96       278

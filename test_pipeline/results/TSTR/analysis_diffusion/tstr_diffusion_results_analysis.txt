@@ -1,0 +1,250 @@
+\documentclass[12pt]{article}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Random Forest Classification Results\\
+\large Synthetic Data Generator: \textbf{Diffusion Model}\\
+\normalsize Train-on-Synthetic, Test-on-Real (TSTR) Protocol}
+\author{RF Classification Pipeline}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+\section{Overview}
+% ============================================================
+
+This document presents classification results under the
+\textbf{Train-on-Synthetic, Test-on-Real (TSTR)} protocol using a
+Diffusion model as the synthetic data generator.  The Random Forest
+classifier is trained \textit{exclusively on Diffusion-generated
+synthetic malware graphs} and evaluated on the held-out \textit{real}
+test set ($N = 1{,}960$; 13 malware families, $\approx$150 samples each,
+classes 0--12).
+
+TSTR is the primary utility metric: it answers the question
+\textit{``does synthetic training data produce a classifier that
+generalises to real malware?''}  Scores are therefore expected to fall
+below the corresponding TRTS numbers, since the model must bridge the
+synthetic-to-real distribution gap.
+
+Eight embedding strategies were evaluated (node2vec and word2vec were
+not run under this protocol).
+
+% ============================================================
+\section{Aggregate Results Table}
+% ============================================================
+
+\begin{table}[h!]
+\centering
+\caption{TSTR Performance Summary -- Diffusion Model (sorted by F1)}
+\label{tab:tstr_diff}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Embedding} & \textbf{Accuracy} & \textbf{F1} & \textbf{Precision} & \textbf{Recall} \\
+\midrule
+gcn\_buckle       & 0.8622 & 0.8637 & 0.8753 & 0.8622 \\
+gcn\_freq         & 0.8592 & 0.8603 & 0.8653 & 0.8592 \\
+graphsage\_freq   & 0.8490 & 0.8507 & 0.8571 & 0.8490 \\
+graphsage\_prob   & 0.8454 & 0.8473 & 0.8592 & 0.8454 \\
+graphsage\_buckle & 0.8434 & 0.8450 & 0.8554 & 0.8434 \\
+gcn\_prob         & 0.7592 & 0.7619 & 0.7757 & 0.7592 \\
+fasttext\_global  & 0.6903 & 0.6899 & 0.6971 & 0.6903 \\
+\textbf{graph2vec\_freq} & \textbf{0.5668} & \textbf{0.5903} & \textbf{0.7065} & \textbf{0.5668} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Performance Tiers}
+% ============================================================
+
+\subsection{Top Performers ($\text{F1} \geq 0.84$)}
+
+\begin{itemize}
+  \item \textbf{gcn\_buckle} -- \textit{Best overall under TSTR}
+        (F1 = 0.8637, Acc = 0.8622).  Notably, this is a \textbf{rank
+        reversal} from TRTS, where graphsage\_prob led; under TSTR the
+        GCN buckle aggregation generalises more robustly from synthetic
+        to real data.  Class~0 (F1 = 0.72) and Class~12 (F1 = 0.71)
+        remain the weakest, but Class~12's recall is now high (0.86),
+        indicating the classifier has learnt to detect it but with
+        low precision (0.61) --- it over-fires on real samples.
+
+  \item \textbf{gcn\_freq} (F1 = 0.8603, Acc = 0.8592) -- A near-tie
+        with gcn\_buckle.  Class~0 improves to F1 = 0.69 (vs.\ 0.72 for
+        buckle), while Class~12 is also 0.76.  The precision--recall
+        balance is tighter than buckle across most classes.
+
+  \item \textbf{graphsage\_freq} (F1 = 0.8507, Acc = 0.8490) -- GraphSAGE
+        frequency variant, $\approx$0.010 behind GCN buckle.  Class~0
+        (F1 = 0.67) is now the primary weakness, with recall = 0.78 but
+        precision = 0.59, suggesting real Class~0 samples bleed into the
+        synthetic-trained boundary.
+
+  \item \textbf{graphsage\_prob} (F1 = 0.8473, Acc = 0.8454) -- Was the
+        TRTS leader (F1 = 0.9708) but drops to fourth here.  The
+        $\Delta$F1 = 0.123 gap between its TRTS and TSTR scores is the
+        largest among GraphSAGE variants, hinting that the probabilistic
+        aggregation creates synthetic features that look more like the
+        real distribution than they actually are.
+
+  \item \textbf{graphsage\_buckle} (F1 = 0.8450, Acc = 0.8434) -- Closely
+        mirrors graphsage\_prob.  Classes~5 (F1 = 0.75, recall = 0.95)
+        shows the ``over-fire'' pattern: trained on synthetic data, the
+        classifier fires too broadly on Class~5 in real data.
+\end{itemize}
+
+\subsection{Mid-Tier Performer ($0.70 \leq \text{F1} < 0.84$)}
+
+\begin{itemize}
+  \item \textbf{gcn\_prob} (F1 = 0.7619, Acc = 0.7592) -- Falls
+        significantly behind gcn\_buckle/freq ($\Delta$F1 $\approx$
+        0.100).  Class~10 is notably recall-limited (precision = 0.87,
+        recall = 0.54, F1 = 0.66): the synthetic Class~10 distribution
+        covers only part of the real manifold.  Class~0 (F1 = 0.57)
+        and Class~12 (F1 = 0.52) remain problematic.
+\end{itemize}
+
+\subsection{Lower Performer ($0.65 \leq \text{F1} < 0.70$)}
+
+\begin{itemize}
+  \item \textbf{fasttext\_global} (F1 = 0.6899, Acc = 0.6903) --
+        FastText's TSTR score (0.690) is surprisingly close to its TRTS
+        score (0.726), making it the \textbf{most TSTR-stable embedding}
+        ($\Delta$F1 = 0.036).  This suggests the NLP features generated
+        by Diffusion have limited coverage but are at least
+        \textit{consistent}: what the classifier learns from synthetic
+        text transfers proportionally to real text.  Classes 0 (0.46)
+        and 12 (0.43) remain the primary pain points.
+\end{itemize}
+
+\subsection{Weak Performer ($\text{F1} < 0.60$)}
+
+\begin{itemize}
+  \item \textbf{graph2vec\_freq} (F1 = 0.5903, Acc = 0.5668) -- The worst
+        TSTR result among graph embeddings and a severe outlier.
+        The precision--recall split is extreme: macro precision = 0.707
+        vs.\ recall = 0.567 ($\Delta = 0.14$), the largest gap in this
+        suite.  Classes 5 (F1 = 0.36, recall = 0.73) and 12 (F1 = 0.44,
+        recall = 0.31) are the worst.  The high precision / low recall
+        pattern suggests synthetic graph2vec features cover only the
+        ``easy'' part of each class manifold; real samples from hard
+        regions go undetected.
+\end{itemize}
+
+% ============================================================
+\section{TSTR vs.\ TRTS Gap Analysis}
+% ============================================================
+
+Table~\ref{tab:diff_gap} shows how much each embedding loses
+moving from TRTS (train real / test synthetic) to TSTR
+(train synthetic / test real).  A smaller gap indicates the
+synthetic data is more \textit{bidirectionally faithful}.
+
+\begin{table}[h!]
+\centering
+\caption{F1 Gap: TRTS vs.\ TSTR -- Diffusion
+($\Delta = \text{TRTS} - \text{TSTR}$)}
+\label{tab:diff_gap}
+\begin{tabular}{lccr}
+\toprule
+\textbf{Embedding} & \textbf{TRTS F1} & \textbf{TSTR F1} & $\boldsymbol{\Delta}$ \\
+\midrule
+gcn\_buckle       & 0.9658 & 0.8637 & 0.1021 \\
+gcn\_freq         & 0.9603 & 0.8603 & 0.1000 \\
+graphsage\_freq   & 0.9673 & 0.8507 & 0.1166 \\
+graphsage\_prob   & 0.9708 & 0.8473 & \textbf{0.1235} \\
+graphsage\_buckle & 0.9681 & 0.8450 & 0.1231 \\
+gcn\_prob         & 0.8413 & 0.7619 & 0.0794 \\
+fasttext\_global  & 0.7261 & 0.6899 & \textbf{0.0362} \\
+graph2vec\_freq   & 0.9216 & 0.5903 & \textbf{0.3313} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Key observations:}
+
+\begin{enumerate}
+  \item \textbf{graph2vec has the largest TRTS--TSTR gap} ($\Delta = 0.33$):
+        it appears highly faithful when tested on synthetic data but
+        fails to transfer when the classifier is \textit{trained} on
+        synthetic data.  This asymmetry suggests graph-level embeddings
+        are easier for the generator to \textit{mimic} than to
+        \textit{generalise from}.
+
+  \item \textbf{FastText has the smallest gap} ($\Delta = 0.036$):
+        low but consistent.  The Diffusion model generates text features
+        that, while not high-quality, are at least representative enough
+        to train a stable (if weak) classifier.
+
+  \item \textbf{GCN variants have smaller gaps than GraphSAGE variants}
+        ($\Delta \approx 0.10$ vs.\ $0.12$), suggesting GCN aggregation
+        produces synthetic features that transfer more evenly in both
+        directions.
+\end{enumerate}
+
+% ============================================================
+\section{Per-Class Analysis}
+% ============================================================
+
+\subsection{Consistently Easy Classes (TSTR)}
+
+\begin{itemize}
+  \item \textbf{Class 11} -- F1 $\geq$ 0.94 across all embeddings;
+        F1 = 1.00 for graphsage\_prob.  The most robustly learnable
+        class from synthetic data.
+  \item \textbf{Class 8} -- F1 = 0.94--0.99 across all top embeddings.
+  \item \textbf{Class 9} -- F1 = 0.94--0.98 across GCN and GraphSAGE
+        variants.
+  \item \textbf{Class 6} -- F1 = 0.96--0.97 consistently; even FastText
+        achieves 0.96.
+  \item \textbf{Class 3} -- F1 = 0.87--0.95 across top-5 embeddings.
+\end{itemize}
+
+\subsection{Consistently Difficult Classes (TSTR)}
+
+\begin{itemize}
+  \item \textbf{Class 0} -- The hardest class under TSTR, ranging from
+        F1 = 0.43 (graph2vec) to 0.72 (gcn\_buckle).  The synthetic
+        distribution for Class~0 consistently fails to cover the full
+        real manifold.
+  \item \textbf{Class 12} -- F1 = 0.43--0.76; precision is generally
+        low relative to recall, meaning the classifier over-predicts
+        Class~12 when trained on synthetic data.
+  \item \textbf{Class 10} -- Moderate under TRTS but drops further under
+        TSTR; gcn\_prob shows a particularly sharp recall deficit (0.54).
+\end{itemize}
+
+% ============================================================
+\section{Summary \& Takeaways}
+% ============================================================
+
+\begin{enumerate}
+  \item \textbf{GCN buckle/freq now lead}: Under TSTR the rank order
+        shifts away from GraphSAGE toward GCN aggregation, suggesting
+        GCN features generalise more cleanly from synthetic to real data.
+  \item \textbf{Overall TSTR scores are $\approx$0.10 below TRTS}:
+        expected given the harder task, but the absolute performance
+        (0.86+ F1) still demonstrates that Diffusion-generated graphs
+        can meaningfully train a malware classifier.
+  \item \textbf{graph2vec is unreliable for TSTR}: Its 0.59 F1 and
+        0.33-point TRTS--TSTR gap make it unsuitable as a training
+        embedding for synthetic-data pipelines.
+  \item \textbf{FastText's stability is a nuanced positive}: Low ceiling
+        (0.69) but small gap ($\Delta = 0.036$) means its synthetic
+        features generalise proportionally, useful for understanding
+        generator fidelity.
+  \item \textbf{Classes 0 and 12 remain universal bottlenecks}; Class~10
+        is a new TSTR-specific weak point.
+\end{enumerate}
+
+\end{document}

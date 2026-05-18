@@ -1,0 +1,31 @@
+# configs/graph2vec_freq.yaml
+metadata:
+  type: "global"
+  embedding_method: "word2vec"
+  feature_version: "v2-stable"
+  family_to_idx: {"Obfuscator": 0, "Injector": 1, "Winwebsec": 2, "OnLineGames": 3, "FakeRean": 4, "Vundo": 5, "Delf": 6, "Renos": 7, "Beebone": 8, "Vobfus": 9, "VBInject": 10, "Allaple.A": 11, "Zbot": 12}
+  similar_families:
+    - ["FakeRean", "Obfuscator"]
+    - ["Obfuscator", "Zbot"]
+    - ["FakeRean", "Zbot"]
+  dissimilar_families:
+    - ["Beebone", "Delf"]
+    - ["Beebone", "Winwebsec"]
+    - ["Beebone", "Vundo"]
+    - ["Beebone", "Renos"]
+    - ["Allaple.A", "Beebone"]
+
+
+
+paths:
+
+  embedding_root: "~/school/data_pipeline/nlp/embeddings/word2vec/global/scaled/"
+  conditional_diffusion_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_diffusion/word2vec/global/"
+  conditional_wgan_gp_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_wgan_gp/word2vec/global/"
+  imbalance_dir: "results/imbalance_dir/word2vec_global"
+  injection_dir: "results/injection_dir/word2vec_global"
+  injection_dissimilar_dir: "results/injection_dissimilar_dir/word2vec_global"
+  output_dir: "results/word2vec_global/"
+
+eval_params:
+  file_extention: ".npz"

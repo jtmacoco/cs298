@@ -1,0 +1,10 @@
+Family: OnLineGames
+
+              precision    recall  f1-score   support
+
+        Real       0.95      0.98      0.96       136
+   Synthetic       0.98      0.95      0.96       140
+
+    accuracy                           0.96       276
+   macro avg       0.96      0.96      0.96       276
+weighted avg       0.96      0.96      0.96       276

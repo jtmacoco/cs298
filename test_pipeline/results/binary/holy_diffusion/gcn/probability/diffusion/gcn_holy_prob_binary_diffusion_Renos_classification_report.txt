@@ -1,0 +1,10 @@
+Family: Renos
+
+              precision    recall  f1-score   support
+
+        Real       0.96      0.92      0.94       129
+   Synthetic       0.92      0.96      0.94       113
+
+    accuracy                           0.94       242
+   macro avg       0.94      0.94      0.94       242
+weighted avg       0.94      0.94      0.94       242

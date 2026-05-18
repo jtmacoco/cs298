@@ -1,0 +1,30 @@
+metadata:
+  type: "frequency"
+  embedding_method: "graph2vec"
+  feature_version: "v2-stable"
+  family_to_idx: {"Obfuscator": 0, "Injector": 1, "Winwebsec": 2, "OnLineGames": 3, "FakeRean": 4, "Vundo": 5, "Delf": 6, "Renos": 7, "Beebone": 8, "Vobfus": 9, "VBInject": 10, "Allaple.A": 11, "Zbot": 12}
+  similar_families:
+    - ["Vundo", "Winwebsec"]
+    - ["Renos", "Vundo"]
+    - ["VBInject", "Vobfus"]
+  dissimilar_families:
+    - ["Obfuscator", "Zbot"]
+    - ["FakeRean", "VBInject"]
+    - ["FakeRean", "Vobfus"]
+    - ["OnLineGames", "Zbot"]
+    - ["Beebone", "Delf"]
+
+paths:
+  embedding_root: "~/school/data_pipeline/graph/embeddings/graph2vec/freq/scaled/"
+  conditional_diffusion_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_diffusion/graph2vec/frequency/"
+  conditional_wgan_gp_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_wgan_gp/graph2vec/frequency/"
+  
+  imbalance_dir: "results/imbalance_dir/graph2vec_freq"
+  injection_dir: "results/injection_dir/graph2vec_freq"
+  injection_dissimilar_dir: "results/injection_dissimilar_dir/graph2vec_freq"
+  
+  output_dir: "results/graph2vec_freq/"
+
+data_specs:
+  file_extension: ".npz"
+  

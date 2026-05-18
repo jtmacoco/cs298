@@ -1,0 +1,10 @@
+Family: Beebone
+
+              precision    recall  f1-score   support
+
+        Real       0.99      1.00      0.99       136
+   Synthetic       1.00      0.99      0.99       150
+
+    accuracy                           0.99       286
+   macro avg       0.99      0.99      0.99       286
+weighted avg       0.99      0.99      0.99       286

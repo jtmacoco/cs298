@@ -1,0 +1,39 @@
+=== Family centroid cosine dissimilarity matrix (1 - cosine_sim) ===
+Families: ['Allaple.A', 'Beebone', 'Delf', 'FakeRean', 'Injector', 'Obfuscator', 'OnLineGames', 'Renos', 'VBInject', 'Vobfus', 'Vundo', 'Winwebsec', 'Zbot']
+
+                       Allaple.A       Beebone          Delf      FakeRean      Injector    Obfuscator   OnLineGames         Renos      VBInject        Vobfus         Vundo     Winwebsec          Zbot
+           Allaple.A      0.0000        0.2396        0.5573        0.2664        0.3019        0.5871        0.5566        0.4943        0.5692        0.3585        0.3546        0.2336        0.1247
+             Beebone      0.2396        0.0000        0.6402        0.4969        0.2197        0.4982        0.3682        0.4131        0.4090        0.2792        0.3338        0.1760        0.2176
+                Delf      0.5573        0.6402        0.0000        0.3807        0.5360        0.5125        0.4802        0.3177        0.3430        0.3606        0.3441        0.4435        0.5554
+            FakeRean      0.2664        0.4969        0.3807        0.0000        0.2582        0.4072        0.5580        0.4655        0.7305        0.6565        0.5268        0.5035        0.4988
+            Injector      0.3019        0.2197        0.5360        0.2582        0.0000        0.1346        0.1941        0.2181        0.4109        0.4265        0.2954        0.2274        0.4411
+          Obfuscator      0.5871        0.4982        0.5125        0.4072        0.1346        0.0000        0.0885        0.1904        0.3677        0.5091        0.3685        0.4190        0.7794
+         OnLineGames      0.5566        0.3682        0.4802        0.5580        0.1941        0.0885        0.0000        0.1434        0.1865        0.2841        0.2535        0.2855        0.6421
+               Renos      0.4943        0.4131        0.3177        0.4655        0.2181        0.1904        0.1434        0.0000        0.1367        0.2292        0.0790        0.1757        0.4872
+            VBInject      0.5692        0.4090        0.3430        0.7305        0.4109        0.3677        0.1865        0.1367       -0.0000        0.0828        0.1200        0.1735        0.4424
+              Vobfus      0.3585        0.2792        0.3606        0.6565        0.4265        0.5091        0.2841        0.2292        0.0828        0.0000        0.1169        0.0999        0.2388
+               Vundo      0.3546        0.3338        0.3441        0.5268        0.2954        0.3685        0.2535        0.0790        0.1200        0.1169        0.0000        0.0629        0.2547
+           Winwebsec      0.2336        0.1760        0.4435        0.5035        0.2274        0.4190        0.2855        0.1757        0.1735        0.0999        0.0629       -0.0000        0.1408
+                Zbot      0.1247        0.2176        0.5554        0.4988        0.4411        0.7794        0.6421        0.4872        0.4424        0.2388        0.2547        0.1408       -0.0000
+
+=== Per-family intra-cluster variance ===
+  FakeRean: 0.055677
+  VBInject: 0.050384
+  Zbot: 0.049038
+  Obfuscator: 0.044922
+  OnLineGames: 0.042113
+  Allaple.A: 0.041134
+  Vundo: 0.041128
+  Renos: 0.039706
+  Winwebsec: 0.034146
+  Injector: 0.032601
+  Vobfus: 0.031540
+  Beebone: 0.022342
+  Delf: 0.019732
+
+=== Top 5 most dissimilar family pairs (centroid cosine) ===
+Obfuscator <-> Zbot | centroid dissimilarity = 0.7794 | sample NN dissimilarity = 0.3215
+FakeRean <-> VBInject | centroid dissimilarity = 0.7305 | sample NN dissimilarity = 0.3526
+FakeRean <-> Vobfus | centroid dissimilarity = 0.6565 | sample NN dissimilarity = 0.3811
+OnLineGames <-> Zbot | centroid dissimilarity = 0.6421 | sample NN dissimilarity = 0.3392
+Beebone <-> Delf | centroid dissimilarity = 0.6402 | sample NN dissimilarity = 0.4194

@@ -1,0 +1,17 @@
+metadata:
+  type: "frequency"
+  embedding_method: "node2vec"
+  #family_to_idx: {"Hotbar": 0, "Obfuscator": 1, "Lamechi.B": 2, "Injector": 3, "Systex.A": 4, "Ramnit.V": 5, "Ramnit.X": 6, "FakeRean": 7, "CeeInject": 8, "Nagram!rfn": 9, "Renos": 10, "Startpage": 11, "Beebone": 12, "Vobfus": 13, "Rimod!gmb": 14, "VBInject": 15, "Zbot": 16}
+  #family_to_idx: {"Hotbar": 0, "Obfuscator": 1, "Injector": 2, "Ramnit.V": 3, "Ramnit.X": 4, "FakeRean": 5, "CeeInject": 6, "Nagram!rfn": 7, "Rimod!gmb": 8, "Zbot": 9}
+  family_to_idx: {"Obfuscator": 0, "Injector": 1, "Winwebsec": 2, "OnLineGames": 3, "FakeRean": 4, "Vundo": 5, "Delf": 6, "Renos": 7, "Beebone": 8, "Vobfus": 9, "VBInject": 10, "Allaple.A": 11, "Zbot": 12}
+
+paths:
+  embedding_root: "~/school/data_pipeline/graph/embeddings/node2vec/freq/scaled/"
+  conditional_diffusion_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_diffusion/node2vec/frequency/"
+  conditional_wgan_gp_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_wgan_gp/node2vec/frequency/"
+  imbalance_dir: "results/imbalance_dir/node2vec_freq"
+  injection_dir: "results/injection_dir/node2vec_freq"
+  output_dir: "results/node2vec_freq/"
+
+data_specs:
+  file_extension: ".npz"

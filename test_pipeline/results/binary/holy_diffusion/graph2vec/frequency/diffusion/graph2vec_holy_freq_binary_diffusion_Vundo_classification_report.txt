@@ -1,0 +1,10 @@
+Family: Vundo
+
+              precision    recall  f1-score   support
+
+        Real       0.77      0.67      0.72       143
+   Synthetic       0.70      0.79      0.74       139
+
+    accuracy                           0.73       282
+   macro avg       0.73      0.73      0.73       282
+weighted avg       0.73      0.73      0.73       282

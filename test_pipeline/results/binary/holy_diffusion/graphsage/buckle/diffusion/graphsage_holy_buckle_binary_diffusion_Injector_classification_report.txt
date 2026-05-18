@@ -1,0 +1,10 @@
+Family: Injector
+
+              precision    recall  f1-score   support
+
+        Real       0.89      0.89      0.89       148
+   Synthetic       0.87      0.87      0.87       132
+
+    accuracy                           0.88       280
+   macro avg       0.88      0.88      0.88       280
+weighted avg       0.88      0.88      0.88       280

@@ -1,0 +1,10 @@
+Family: VBInject
+
+              precision    recall  f1-score   support
+
+        Real       0.89      0.89      0.89       141
+   Synthetic       0.89      0.89      0.89       140
+
+    accuracy                           0.89       281
+   macro avg       0.89      0.89      0.89       281
+weighted avg       0.89      0.89      0.89       281

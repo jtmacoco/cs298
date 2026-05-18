@@ -1,0 +1,10 @@
+Family: Winwebsec
+
+              precision    recall  f1-score   support
+
+        Real       0.92      0.92      0.92       142
+   Synthetic       0.92      0.92      0.92       142
+
+    accuracy                           0.92       284
+   macro avg       0.92      0.92      0.92       284
+weighted avg       0.92      0.92      0.92       284

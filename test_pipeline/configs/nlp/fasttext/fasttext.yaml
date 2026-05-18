@@ -1,0 +1,31 @@
+# configs/graph2vec_freq.yaml
+metadata:
+  type: "global"
+  embedding_method: "fasttext"
+  feature_version: "v2-stable"
+  family_to_idx: {"Obfuscator": 0, "Injector": 1, "Winwebsec": 2, "OnLineGames": 3, "FakeRean": 4, "Vundo": 5, "Delf": 6, "Renos": 7, "Beebone": 8, "Vobfus": 9, "VBInject": 10, "Allaple.A": 11, "Zbot": 12}
+  similar_families:
+    - ["Obfuscator", "Zbot"]
+    - ["FakeRean", "Obfuscator"]
+    - ["FakeRean", "Zbot"]
+  dissimilar_families:
+    - ["Beebone", "Delf"]
+    - ["Beebone", "Vundo"]
+    - ["Beebone", "Winwebsec"]
+    - ["Allaple.A", "Beebone"]
+    - ["Beebone", "Renos"]
+
+
+paths:
+
+  embedding_root: "~/school/data_pipeline/nlp/embeddings/fasttext/global/scaled/"
+  conditional_diffusion_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_diffusion/fasttext/global/"
+  conditional_wgan_gp_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_wgan_gp/fasttext/global/"
+
+  imbalance_dir: "results/imbalance_dir/fasttext_global"
+  injection_dir: "results/injection_dir/fasttext_global"
+  injection_dissimilar_dir: "results/injection_dissimilar_dir/fasttext_global"
+  output_dir: "results/fasttext_global/"
+
+eval_params:
+  file_extention: ".npz"

@@ -1,0 +1,26 @@
+metadata:
+  type: "buckle"
+  embedding_method: "graphsage"
+  family_to_idx: {"Obfuscator": 0, "Injector": 1, "Winwebsec": 2, "OnLineGames": 3, "FakeRean": 4, "Vundo": 5, "Delf": 6, "Renos": 7, "Beebone": 8, "Vobfus": 9, "VBInject": 10, "Allaple.A": 11, "Zbot": 12}
+  similar_families:
+    - ["FakeRean", "VBInject"]
+    - ["VBInject", "Vobfus"]
+    - ["FakeRean", "Obfuscator"]
+  dissimilar_families:
+    - ["Renos", "Winwebsec"]
+    - ["Allaple.A", "Injector"]
+    - ["Vobfus", "Winwebsec"]
+    - ["Allaple.A", "Renos"]
+    - ["Allaple.A", "Winwebsec"]
+
+paths:
+  embedding_root: "~/school/data_pipeline/graph/embeddings/graphsage/buckle/scaled/"
+  conditional_diffusion_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_diffusion/graphsage/buckle/"
+  conditional_wgan_gp_synthetic_root: "/home/jtmacoco/school/test_pipeline/synthetic_data/conditional_wgan_gp/graphsage/buckle/"
+  imbalance_dir: "results/imbalance_dir/graphsage_buckle"
+  injection_dir: "results/injection_dir/graphsage_buckle"
+  injection_dissimilar_dir: "results/injection_dissimilar_dir/graphsage_buckle"
+  output_dir: "results/graphsage_buckle/"
+
+data_specs:
+  file_extension: ".npz"

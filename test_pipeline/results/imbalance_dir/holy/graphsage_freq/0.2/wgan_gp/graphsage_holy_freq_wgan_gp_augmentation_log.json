@@ -1,0 +1,19 @@
+{
+  "minority_ratio": 0.2,
+  "majority_n": 713,
+  "synthetic_added_per_class": {
+    "Obfuscator": 571,
+    "Injector": 571,
+    "Winwebsec": 571,
+    "OnLineGames": 571,
+    "FakeRean": 571,
+    "Vundo": 571,
+    "Delf": 571,
+    "Renos": 571,
+    "Beebone": 0,
+    "Vobfus": 571,
+    "VBInject": 571,
+    "Allaple.A": 571,
+    "Zbot": 571
+  }
+}

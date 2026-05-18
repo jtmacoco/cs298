@@ -1,0 +1,10 @@
+Family: Zbot
+
+              precision    recall  f1-score   support
+
+        Real       0.81      0.76      0.78       141
+   Synthetic       0.76      0.81      0.79       134
+
+    accuracy                           0.79       275
+   macro avg       0.79      0.79      0.79       275
+weighted avg       0.79      0.79      0.79       275

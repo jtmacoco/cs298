@@ -1,0 +1,24 @@
+=== Family centroid cosine similarity matrix ===
+Families: ['Allaple.A', 'Beebone', 'Delf', 'FakeRean', 'Injector', 'Obfuscator', 'OnLineGames', 'Renos', 'VBInject', 'Vobfus', 'Vundo', 'Winwebsec', 'Zbot']
+
+                       Allaple.A       Beebone          Delf      FakeRean      Injector    Obfuscator   OnLineGames         Renos      VBInject        Vobfus         Vundo     Winwebsec          Zbot
+           Allaple.A      1.0000        0.7604        0.4427        0.7336        0.6981        0.4129        0.4434        0.5057        0.4308        0.6415        0.6454        0.7664        0.8753
+             Beebone      0.7604        1.0000        0.3598        0.5031        0.7803        0.5018        0.6318        0.5869        0.5910        0.7208        0.6662        0.8240        0.7824
+                Delf      0.4427        0.3598        1.0000        0.6193        0.4640        0.4875        0.5198        0.6823        0.6570        0.6394        0.6559        0.5565        0.4446
+            FakeRean      0.7336        0.5031        0.6193        1.0000        0.7418        0.5928        0.4420        0.5345        0.2695        0.3435        0.4732        0.4965        0.5012
+            Injector      0.6981        0.7803        0.4640        0.7418        1.0000        0.8654        0.8059        0.7819        0.5891        0.5735        0.7046        0.7726        0.5589
+          Obfuscator      0.4129        0.5018        0.4875        0.5928        0.8654        1.0000        0.9115        0.8096        0.6323        0.4909        0.6315        0.5810        0.2206
+         OnLineGames      0.4434        0.6318        0.5198        0.4420        0.8059        0.9115        1.0000        0.8566        0.8135        0.7159        0.7465        0.7145        0.3579
+               Renos      0.5057        0.5869        0.6823        0.5345        0.7819        0.8096        0.8566        1.0000        0.8633        0.7708        0.9210        0.8243        0.5128
+            VBInject      0.4308        0.5910        0.6570        0.2695        0.5891        0.6323        0.8135        0.8633        1.0000        0.9172        0.8800        0.8265        0.5576
+              Vobfus      0.6415        0.7208        0.6394        0.3435        0.5735        0.4909        0.7159        0.7708        0.9172        1.0000        0.8831        0.9001        0.7612
+               Vundo      0.6454        0.6662        0.6559        0.4732        0.7046        0.6315        0.7465        0.9210        0.8800        0.8831        1.0000        0.9371        0.7453
+           Winwebsec      0.7664        0.8240        0.5565        0.4965        0.7726        0.5810        0.7145        0.8243        0.8265        0.9001        0.9371        1.0000        0.8592
+                Zbot      0.8753        0.7824        0.4446        0.5012        0.5589        0.2206        0.3579        0.5128        0.5576        0.7612        0.7453        0.8592        1.0000
+
+=== Top 5 most similar family pairs (centroid cosine) ===
+Vundo <-> Winwebsec | centroid cosine = 0.9371 | sample NN cosine = 0.8474
+Renos <-> Vundo | centroid cosine = 0.9210 | sample NN cosine = 0.7936
+VBInject <-> Vobfus | centroid cosine = 0.9172 | sample NN cosine = 0.7874
+Obfuscator <-> OnLineGames | centroid cosine = 0.9115 | sample NN cosine = 0.7636
+Vobfus <-> Winwebsec | centroid cosine = 0.9001 | sample NN cosine = 0.8031
